@@ -1,4 +1,4 @@
-KERBAL MULTIPLAYER MOD (Kerbal Coop) 0.2.0
+KERBAL MULTIPLAYER MOD (Kerbal Coop) 0.2.1
 By Asterobel. Unofficial co-op multiplayer for Kerbal Space Program 1.12.5 (Windows)
 
 EASY INSTALL
@@ -25,17 +25,23 @@ name whenever you like.
 HOST A GAME
 1. Type a password for your game and click "Host a game on this PC". Windows may ask about the firewall: allow it.
    The password is remembered. Next time you can leave it empty, or type a new one to change it.
-2. The mod asks your router (UPnP) to let friends in while you host, and closes it again when you quit.
-   The Operations tab shows whether that worked. Click "Copy my address for friends" there, and send it with the password.
-If it did not work: turn on UPnP in your router's settings, or forward UDP port 7667 to your PC there by hand.
-If your internet provider shares one address between customers, ask it for a public IPv4 address.
-Without a password, the router is left alone and anybody who can reach your PC can join.
-To never touch the router, set "OpenRouterPort" to false in <KSP folder>\KerbalCoopServer\server.json.
+2. For friends outside your home, let them through your router (once, see below).
+3. Send your friends your public IP address (search the web for "what is my IP") and the password in a private message.
+
+LET FRIENDS IN FROM THE INTERNET (PORT FORWARDING)
+Use a long password that you use nowhere else. Then:
+1. Press the Windows key, type cmd, press Enter, type ipconfig, press Enter. Note the "IPv4 Address" (your PC) and the
+   "Default Gateway" (your router).
+2. Type the Default Gateway number into your web browser and log in. The login is often on a sticker on the router.
+3. Find "Port forwarding" (often under Advanced, NAT, Firewall or Virtual Server) and add this rule:
+   Protocol UDP, external port 7667, internal port 7667, internal IP = your PC's IPv4 Address. Save it.
+4. If the router offers "DHCP reservation" or "static IP", reserve that address for your PC so that the rule keeps working.
+More help: https://github.com/Asterobel/kerbal-multiplayer-mod#let-friends-in-from-the-internet-port-forwarding
 
 IF IT DOES NOT CONNECT
-- Everybody needs the same version of this mod. 0.2.0 cannot play with 0.1.0.
+- Everybody needs the same version of this mod. 0.2.x cannot play with 0.1.0.
 - "Refused" with a list: your KSP version, DLC or part mods differ from the host's. The list shows what.
-- Nothing happens: wrong address, host's firewall, or the host's router is not open (see HOST A GAME).
+- Nothing happens: wrong address, host's firewall, or the port is not forwarded (UDP, not TCP).
 
 UNINSTALL
 Run KerbalMultiplayerSetup.exe and click "Remove the mod", or delete GameData\KerbalCoop. Your own saves are not touched; shared games use saves named "KerbalCoop-...".

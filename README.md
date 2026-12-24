@@ -27,14 +27,52 @@ You need Windows, KSP 1.12.5, the same version of this mod, and the same DLC and
 2. Click **Install**. It finds KSP, backs up your saves and installs the mod. If you will host, tick the box and choose a password.
 3. Start KSP. The *Kerbal Coop* window is on the main menu.
 
-### Hosting over the internet
+Prefer to install by hand? Copy the `GameData` folder from the zip into your KSP folder. [INSTALL.txt](INSTALL.txt) has the details.
 
-Type a password and click *Host a game on this PC*. The mod asks your router to let friends in while you host, and closes it again when you quit. The *Operations* tab shows whether
-that worked and has a button to copy your address for friends. This needs UPnP, which some routers lack or have turned off. Then turn it on
-in the router's settings, or forward **UDP port 7667** to your PC by hand.
+## Host a game
 
-Prefer to install by hand? Copy the `GameData` folder from the zip into your KSP folder.
-[INSTALL.txt](INSTALL.txt) explains hosting, passwords and connection problems.
+Type a password in the *Kerbal Coop* window and click **Host a game on this PC**. The password is remembered. The game runs while you have KSP open.
+
+### Let friends in from the internet (port forwarding)
+
+Your router blocks visitors from the internet. To host, you tell it once to pass **one port** on to your PC. Friends who only join do not need this, and
+neither do friends on your own home network.
+
+**Before you start:** use a long password that you use nowhere else, and only share it with people you trust.
+
+1. **Find your PC's address.** Press the Windows key, type `cmd`, press Enter, type `ipconfig` and press Enter. Note two numbers:
+   - **IPv4 Address**, for example `192.168.0.50`: this is your PC.
+   - **Default Gateway**, for example `192.168.0.1`: this is your router.
+2. **Open your router's page.** Type the Default Gateway number into your web browser and log in. The login is often on a sticker on the router.
+   Some internet providers use a phone app instead.
+3. **Find port forwarding.** It is often under *Advanced*, *NAT*, *Firewall*, *Gaming* or *Virtual Server*.
+4. **Add this rule and save it:**
+
+   | Setting | Value |
+   |---|---|
+   | Name | anything, for example `KSP` |
+   | Protocol | **UDP** |
+   | External port (start and end) | `7667` |
+   | Internal port (start and end) | `7667` |
+   | Internal IP or device | your PC's IPv4 Address |
+
+5. **Keep your PC's address the same.** Look for *DHCP reservation*, *address reservation* or *static IP* and reserve the address for your PC. Otherwise it can
+   change after a restart, and the rule then points to the wrong place.
+6. **Host a game,** then send your friend your **public** address (search the web for "what is my IP") and the password in a private message.
+   Turn off any VPN first.
+
+**Not working?**
+
+- **Test from outside.** Your friend has to try it; many routers do not let you connect to your own public address.
+- **Check the protocol.** It must be UDP, not TCP.
+- **Check the firewall.** Run the setup program again and tick *I will host games*.
+- **Compare addresses.** If the *WAN* or *Internet* address on the router's page differs from the one the website shows, there is a second router in the way or your
+  internet provider shares your address between customers. Ask the provider for a public IPv4 address, or use the way below.
+
+**Without touching the router:** a private network app such as Tailscale or Radmin VPN also works. Everybody joins the same private network, and friends enter the address
+the app shows for the host's PC. Only do this with people you trust, because it connects your PCs to each other.
+
+**Finished playing for good?** Delete the rule. Between sessions nothing on your PC answers on that port, because the server only runs while you host.
 
 ## Known limits
 
@@ -42,7 +80,6 @@ Prefer to install by hand? Copy the `GameData` folder from the zip into your KSP
 - Quicksave and quickload are off. The server keeps its own backups.
 - Reverting a flight stops being possible once it affects the company, for example by reaching a milestone.
 - Damage to space center buildings is not shared.
-- Automatic router setup has been tested against a simulated router only.
 - Only join servers of people you trust. The encryption was written for this mod with a well-known library, but no outside expert has checked it.
 - The programs are not signed, so Windows may show a warning. Signing needs a paid certificate.
 
