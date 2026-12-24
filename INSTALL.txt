@@ -1,7 +1,12 @@
-KERBAL MULTIPLAYER MOD (Kerbal Coop) 0.1.0
+KERBAL MULTIPLAYER MOD (Kerbal Coop) 0.2.0
 By Asterobel. Unofficial co-op multiplayer for Kerbal Space Program 1.12.5 (Windows)
 
-INSTALL
+EASY INSTALL
+Run KerbalMultiplayerSetup.exe and click Install. It finds KSP, backs up your saves and installs the mod.
+Hosting? Tick "I will host games" and it also sets your password and the Windows firewall.
+Windows may say "Windows protected your PC", because the program is not signed: click More info > Run anyway.
+
+INSTALL BY HAND (from the zip)
 1. Close KSP. Make a copy of your KSP folder's "saves" and "GameData" folders, in case you want to go back.
 2. Open your KSP folder (the one with KSP_x64.exe in it).
    Steam: right-click the game > Manage > Browse local files.
@@ -13,26 +18,29 @@ Visual mods may differ.
 
 JOIN A GAME
 1. Start KSP. The "Kerbal Coop" window is on the main menu.
-2. Address: the host's IP address.  Port: 7667.  Your name: any name, but always use the same one.  Then click Connect.
+2. Enter the host's address and password, and click Connect. Port: 7667.
+Your PC is recognized on every server you have played on, so you always get your own player back. You can change your
+name whenever you like.
 
 HOST A GAME
-Click "Host a game on this PC". Windows may ask about the firewall: allow it.
-Friends outside your network need UDP port 7667 forwarded to your PC on your router.
-
-SET A PASSWORD (recommended before you forward the port)
-Without one, anybody who finds your address can join and change your shared game.
-1. Host once, then quit KSP.
-2. Open <KSP folder>\KerbalCoopServer\server.json in Notepad and fill in "Password".
-3. From then on everybody, including you, enters it in the "Kerbal Coop" window.
+1. Type a password for your game and click "Host a game on this PC". Windows may ask about the firewall: allow it.
+   The password is remembered. Next time you can leave it empty, or type a new one to change it.
+2. The mod asks your router (UPnP) to let friends in while you host, and closes it again when you quit.
+   The Operations tab shows whether that worked. Click "Copy my address for friends" there, and send it with the password.
+If it did not work: turn on UPnP in your router's settings, or forward UDP port 7667 to your PC there by hand.
+If your internet provider shares one address between customers, ask it for a public IPv4 address.
+Without a password, the router is left alone and anybody who can reach your PC can join.
+To never touch the router, set "OpenRouterPort" to false in <KSP folder>\KerbalCoopServer\server.json.
 
 IF IT DOES NOT CONNECT
+- Everybody needs the same version of this mod. 0.2.0 cannot play with 0.1.0.
 - "Refused" with a list: your KSP version, DLC or part mods differ from the host's. The list shows what.
-- Nothing happens: wrong address, host's firewall, or port 7667 (UDP, not TCP) is not forwarded.
+- Nothing happens: wrong address, host's firewall, or the host's router is not open (see HOST A GAME).
 
 UNINSTALL
-Delete GameData\KerbalCoop. Your own saves are not touched; shared games use saves named "KerbalCoop-...".
+Run KerbalMultiplayerSetup.exe and click "Remove the mod", or delete GameData\KerbalCoop. Your own saves are not touched; shared games use saves named "KerbalCoop-...".
 
-This is an early version: back up your saves. Traffic is not encrypted, so use a password you use nowhere else, and
-only join servers of people you trust.
+This is an early version: back up your saves. Traffic is encrypted, and the password is never sent over the network. Without
+a password, nothing proves who you are connected to. Only join servers of people you trust.
 Not affiliated with or endorsed by the makers or publishers of Kerbal Space Program.
 Licences of included software: GameData\KerbalCoop\THIRD-PARTY-NOTICES.txt

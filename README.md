@@ -14,17 +14,26 @@ Cooperative multiplayer for Kerbal Space Program 1.12.5, by [Asterobel](https://
 - **Clear control.** Each ship has one pilot. Ask for control, hand it over, or take over a ship whose pilot lost the connection.
 - **Fair time warp.** One player controls warp at a time, and pilots can ask everybody to hold.
 - **Shared Engineering Bay.** Work on one craft together, passing the editor back and forth.
+- **Private.** Traffic is encrypted, and the password is never sent over the network.
+- **No accounts.** Servers recognize your PC, so you always get your own player back.
 - **A server that keeps everything safe.** Host with one click from the main menu, or run the included server separately.
 
 ## Install
 
-You need Windows, KSP 1.12.5, and the same DLC and part mods as the other players. Visual mods may differ.
+You need Windows, KSP 1.12.5, the same version of this mod, and the same DLC and part mods as the other players. Visual mods may differ.
 
-1. Close KSP and back up your `saves` and `GameData` folders.
-2. Copy the `GameData` folder from the zip into your KSP folder.
+1. Download **KerbalMultiplayerSetup.exe** from the [latest release](https://github.com/Asterobel/kerbal-multiplayer-mod/releases/latest) and run it.
+   Windows may say "Windows protected your PC", because the program is not signed: click *More info*, then *Run anyway*.
+2. Click **Install**. It finds KSP, backs up your saves and installs the mod. If you will host, tick the box and choose a password.
 3. Start KSP. The *Kerbal Coop* window is on the main menu.
 
-To play over the internet, the host forwards **UDP port 7667**. Set a password first: without one, anybody who finds the address can join.
+### Hosting over the internet
+
+Type a password and click *Host a game on this PC*. The mod asks your router to let friends in while you host, and closes it again when you quit. The *Operations* tab shows whether
+that worked and has a button to copy your address for friends. This needs UPnP, which some routers lack or have turned off. Then turn it on
+in the router's settings, or forward **UDP port 7667** to your PC by hand.
+
+Prefer to install by hand? Copy the `GameData` folder from the zip into your KSP folder.
 [INSTALL.txt](INSTALL.txt) explains hosting, passwords and connection problems.
 
 ## Known limits
@@ -33,8 +42,9 @@ To play over the internet, the host forwards **UDP port 7667**. Set a password f
 - Quicksave and quickload are off. The server keeps its own backups.
 - Reverting a flight stops being possible once it affects the company, for example by reaching a milestone.
 - Damage to space center buildings is not shared.
-- Traffic is not encrypted. Use a password you use nowhere else, and only join servers of people you trust.
-- The server program is not signed, so Windows may show a warning.
+- Automatic router setup has been tested against a simulated router only.
+- Only join servers of people you trust. The encryption was written for this mod with a well-known library, but no outside expert has checked it.
+- The programs are not signed, so Windows may show a warning. Signing needs a paid certificate.
 
 Found a bug? [Open an issue](https://github.com/Asterobel/kerbal-multiplayer-mod/issues) and attach `KSP.log` from your KSP folder. Check it first: it can contain your
 Windows username in folder paths.
