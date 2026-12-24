@@ -1,0 +1,38 @@
+KERBAL MULTIPLAYER MOD (Kerbal Coop) 0.1.0
+By Asterobel. Unofficial co-op multiplayer for Kerbal Space Program 1.12.5 (Windows)
+
+INSTALL
+1. Close KSP. Make a copy of your KSP folder's "saves" and "GameData" folders, in case you want to go back.
+2. Open your KSP folder (the one with KSP_x64.exe in it).
+   Steam: right-click the game > Manage > Browse local files.
+3. Copy the "GameData" folder from this zip into it and let Windows merge the folders.
+   You should end up with:  <KSP folder>\GameData\KerbalCoop\Plugins\KerbalCoop.Client.dll
+
+You need KSP 1.12.5, the same DLC (Making History / Breaking Ground) and the same PART mods as the other players.
+Visual mods may differ.
+
+JOIN A GAME
+1. Start KSP. The "Kerbal Coop" window is on the main menu.
+2. Address: the host's IP address.  Port: 7667.  Your name: any name, but always use the same one.  Then click Connect.
+
+HOST A GAME
+Click "Host a game on this PC". Windows may ask about the firewall: allow it.
+Friends outside your network need UDP port 7667 forwarded to your PC on your router.
+
+SET A PASSWORD (recommended before you forward the port)
+Without one, anybody who finds your address can join and change your shared game.
+1. Host once, then quit KSP.
+2. Open <KSP folder>\KerbalCoopServer\server.json in Notepad and fill in "Password".
+3. From then on everybody, including you, enters it in the "Kerbal Coop" window.
+
+IF IT DOES NOT CONNECT
+- "Refused" with a list: your KSP version, DLC or part mods differ from the host's. The list shows what.
+- Nothing happens: wrong address, host's firewall, or port 7667 (UDP, not TCP) is not forwarded.
+
+UNINSTALL
+Delete GameData\KerbalCoop. Your own saves are not touched; shared games use saves named "KerbalCoop-...".
+
+This is an early version: back up your saves. Traffic is not encrypted, so use a password you use nowhere else, and
+only join servers of people you trust.
+Not affiliated with or endorsed by the makers or publishers of Kerbal Space Program.
+Licences of included software: GameData\KerbalCoop\THIRD-PARTY-NOTICES.txt
